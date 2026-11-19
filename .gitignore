@@ -2,25 +2,44 @@
 __pycache__/
 *.py[cod]
 *$py.class
+*.so
 
-# Temporary locks, runs & coordination
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Temporary locks, runs & runtime state
 *.lock
 .launch.lock
 .telemetry.lock
+*.tmp
 goal-claims/
 runs/
 telemetry.json
 check.log
+challenge-catalog.json
 
-# Build artifacts
+# Godot engine artifacts
+.import/
+export_presets.cfg
+
+# Build & packaging artifacts
 dist/
 build/
 *.zip
+*.tar.gz
 
-# OS & Editor files
+# Operating System & Editor files
 .DS_Store
+Thumbs.db
 *.swp
 *.swo
 *~
 .idea/
 .vscode/
+
+# IDE / Agent system directories
+skills/
+.agents/
+.gemini/

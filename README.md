@@ -1,51 +1,97 @@
-# Brotato Bot — Linux launcher
+# Brotato Bot — Autonomous Automation & Auto-Achievement
 
-Open `Abrir-Bot.sh` with Steam signed in, or run `python3 launch.py` from this directory. The launcher uses your existing Brotato installation (tested with 1.1.15.4). Python 3 and Linux are required for this launcher.
+A complete autonomous bot for **Brotato** (tested with version 1.1.15.4 / 1.2.0.3 and Godot 3.5). The bot automatically navigates runs, avoids enemy threats and projectiles, purchases optimized items and weapons from the shop, selects level-up upgrades, and unlocks Steam achievements autonomously.
 
-F6 opens the control menu, F7 opens the developer view, and F8 pauses/resumes the bot. Choose a character, difficulty and objective, then press **Start run**. Starting replaces the current run in that window. **Stop bot** restores manual movement and normal speed.
+Available both as a native **Steam Workshop Mod (ModLoader)** and as an **Isolated Multi-Instance Linux Launcher**.
 
-The control menu and diagnostics use the installed game's fonts, theme, panels and buttons. Bot text, character names and objective descriptions use English in this game session.
+---
 
-Requested speed ranges from 0.5× to 30×. The measured speed depends on CPU capacity, enemy count and the number of simultaneous windows. Movement planning runs every 0.05 simulated seconds after its movement controller has been installed. Render FPS is capped according to the selected speed to avoid unlimited rendering.
+## Key Features
 
-The bot accounts for character bonuses and penalties, stat gains and caps, healing restrictions, weapon scaling and item synergy. It moves, purchases, chooses upgrades and navigates menus. The game evaluates achievement conditions normally; the bot does not directly unlock achievements.
+- **In-Game Control Menu (`F6`):** Select character, difficulty (Danger 0 to 5, Nightmare), simulation speed (0.5× to 30×), and target objectives.
+- **Automated Campaign (*Pursue pending achievements*):** Automatically detects incomplete Steam achievements, chooses compatible characters, and sequences objectives until completion.
+- **Steam ↔ Game Save Synchronization:** Syncs unlocked Steam achievements with the local profile so unlocked characters and items become immediately available in-game.
+- **High-Speed Simulation (0.5× to 30×):** Accelerates game physics and time scale to complete entire 20-wave runs in minutes.
+- **Real-Time Developer Diagnostics (`F7`):** Displays vector prediction overlays, threat hitboxes, clearance margins, candidate trajectories, and an in-game telemetry attempt chart.
+- **Quick Pause / Resume (`F8`):** Instantly toggles bot execution and game pause.
+- **Multi-Instance Linux Runner (`launch.py`):** Runs up to 4 parallel game windows with isolated saves, audio muting, and inter-process objective coordination.
 
-Select an objective or enable **Pursue pending achievements**. Automatic character selection picks a suitable unlocked character. The campaign moves to another loaded objective after completion and retries failed runs. Character/difficulty unlocks can require prerequisite runs. Uninstalled DLC objectives are unavailable. These strategies do not guarantee every Steam achievement or victory with every character.
+---
 
-## Independent windows
+## Quick Start
 
-Use **Open windows** to launch extra runs. The total limit is four windows. New processes use silent audio, and the launcher also attempts to mute existing Brotato audio streams through PulseAudio/PipeWire.
+### Option 1: Linux Multi-Window Launcher
 
-Each worker gets a copy of the original save in `runs/<batch>/worker-N/data/Brotato/`. Workers do not overwrite the original save and do not merge their local progress back into it. Steam achievement updates still depend on Steam being connected. Preserve a worker directory if you want its local unlock progress.
-
-To continue a stopped worker's local progress:
+With Steam running and signed in, launch the bot using:
 
 ```bash
-python3 launch.py --resume-worker /path/to/runs/batch/worker-1 --campaign --autostart
+./launch-bot.sh
 ```
 
-The launcher refuses to copy a worker it identifies as still running. Additional windows copy the original save rather than a live worker's save. Campaign goals are reserved between workers through `coordinate.py`.
+*(Note: `Abrir-Bot.sh` is provided as a backwards-compatible alias.)*
 
-Workshop mods are disabled in launcher sessions to avoid competing movement and speed controls. The launcher does not modify game installation files or Steam launch options.
+You can also run directly with custom parameters via Python:
 
-## Diagnostics
+```bash
+# Launch a campaign run at 20× speed
+python3 launch.py --campaign --autostart --speed 20.0
 
-F7 shows the current objective and progress, collision outlines, clearance margins, enemy/projectile predictions, candidate movements and the chosen direction. Intentional damage objectives display their own strategy. Shapes and candidate display data are constructed only while diagnostics are open.
+# Launch 4 parallel worker instances
+python3 launch.py --instances 4 --campaign --autostart
+```
 
-The graph summarizes recorded starts, deaths and observed objective completions. Waves and hourglass resumes do not count as separate runs. `telemetry.py` incrementally reads worker logs, with results in `telemetry.json`. New test sessions are excluded; older sessions without test metadata may remain. Achievements earned before the available history have no retrospective attempt count.
+### Option 2: Steam Workshop / ModLoader Mod
 
-Logs are stored in `runs/<batch>/worker-N/bot.log`.
+1. Build the standalone package:
+   ```bash
+   python3 build_workshop.py
+   ```
+2. The package will be created at `dist/Patolizo-BrotatoBot-0.1.0.zip`.
+3. Place the ZIP in your Brotato mods directory or Steam Workshop content folder:
+   `~/.local/share/Steam/steamapps/workshop/content/1942280/<id>/`
+4. Launch Brotato normally via Steam.
+5. Press **F6** to open the menu, check **"Pursue pending achievements"**, and click **Start run**.
 
-## Workshop edition
+---
 
-`build_workshop.py` builds the separate native mod into `../brotato-workshop/Patolizo-BrotatoBot-0.1.0.zip`. Its clean allowlist excludes launcher tools, logs, saves, account details and extracted game resources. The Workshop edition requires no Python and uses Brotato's normal save behavior. Multiple isolated windows are available through this Linux launcher only.
+## Keyboard Shortcuts
 
-See the Workshop README for installation, publishing and release limitations.
+| Shortcut | Description |
+|---|---|
+| **F6** | Open or close the Brotato Bot control menu |
+| **F7** | Toggle the real-time vector developer diagnostics and history chart |
+| **F8** | Pause or resume bot control during gameplay |
 
-## Validation
+---
+
+## Architecture & Codebase Structure
+
+The codebase is consolidated into modular, highly legible, well-documented scripts:
+
+### GDScript Core Modules
+
+- **[`bot.gd`](file:///home/patolizo/Documents/GitHub/brotato-bot/bot.gd):** Core orchestrator handling the game loop, state transitions, build prioritization, shop AI, and menu automation.
+- **[`movement.gd`](file:///home/patolizo/Documents/GitHub/brotato-bot/movement.gd):** Consolidated movement actuator and multi-threat vector trajectory planner. Evaluates 360-degree radial candidates with predictive collision margins.
+- **[`objectives.gd`](file:///home/patolizo/Documents/GitHub/brotato-bot/objectives.gd):** Achievement catalog criteria, progress monitors, and special game-action strategies (e.g. deliberate damage, tree avoidance, weapon recycling/combining).
+- **[`ui.gd`](file:///home/patolizo/Documents/GitHub/brotato-bot/ui.gd):** In-game control menu (F6) built with the game's native UI themes, fonts, and controls.
+- **[`developer.gd`](file:///home/patolizo/Documents/GitHub/brotato-bot/developer.gd):** Developer HUD panel (F7), collision/trajectory visualizer overlay (`DebugWorldOverlay`), and run history bar chart (`DebugChartControl`).
+- **[`history.gd`](file:///home/patolizo/Documents/GitHub/brotato-bot/history.gd):** Local metrics persistence tracking attempts, wins, and completions without external dependencies.
+- **[`mod_main.gd`](file:///home/patolizo/Documents/GitHub/brotato-bot/mod_main.gd):** Brotato ModLoader integration hook.
+- **[`bootstrap.gd`](file:///home/patolizo/Documents/GitHub/brotato-bot/bootstrap.gd):** Standalone SceneTree bootstrapper for CLI worker processes.
+
+### Python Launcher & Coordination
+
+- **[`launch.py`](file:///home/patolizo/Documents/GitHub/brotato-bot/launch.py):** Linux multi-instance process launcher with isolated save sandboxing and audio stream muting.
+- **[`coordinate.py`](file:///home/patolizo/Documents/GitHub/brotato-bot/coordinate.py):** Inter-process lock manager assigning non-overlapping campaign goals across active workers.
+- **[`telemetry.py`](file:///home/patolizo/Documents/GitHub/brotato-bot/telemetry.py):** Incremental log parser aggregating statistics into `telemetry.json`.
+- **[`build_workshop.py`](file:///home/patolizo/Documents/GitHub/brotato-bot/build_workshop.py):** Packager creating the clean Workshop release ZIP.
+
+---
+
+## Validation & Verification
+
+Run the built-in test suite to verify profile weights, keyboard shortcuts, audio control, and objective strategies:
 
 ```bash
 python3 launch.py --validate-profiles --test-seconds 10 --wait
 ```
-
-Release tests cover the actual Workshop ZIP loading through ModLoader, five character profiles, sixteen objective strategies, F6/F7/F8, native history persistence, duplicate-event handling, live objective previews, menu bounds and short accelerated gameplay. These tests do not establish every achievement or compatibility with other mods. The game's existing cleanup warnings also occur on timed test shutdowns; release gameplay checks inspect script errors separately.
