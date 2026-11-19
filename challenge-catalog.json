@@ -1,0 +1,1394 @@
+[
+  {
+    "id": "unlock_difficulty_1",
+    "name": "Danger 1",
+    "description": "Win a run using the previous difficulty",
+    "description_key": "UNLOCK_DIFFICULTY_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": false
+  },
+  {
+    "id": "unlock_difficulty_2",
+    "name": "Danger 2",
+    "description": "Win a run using the previous difficulty",
+    "description_key": "UNLOCK_DIFFICULTY_DESC",
+    "stat": "",
+    "value": 2,
+    "args": [
+
+    ],
+    "completed": false
+  },
+  {
+    "id": "unlock_difficulty_3",
+    "name": "Danger 3",
+    "description": "Win a run using the previous difficulty",
+    "description_key": "UNLOCK_DIFFICULTY_DESC",
+    "stat": "",
+    "value": 3,
+    "args": [
+
+    ],
+    "completed": false
+  },
+  {
+    "id": "unlock_difficulty_4",
+    "name": "Danger 4",
+    "description": "Win a run using the previous difficulty",
+    "description_key": "UNLOCK_DIFFICULTY_DESC",
+    "stat": "",
+    "value": 4,
+    "args": [
+
+    ],
+    "completed": false
+  },
+  {
+    "id": "unlock_difficulty_5",
+    "name": "Danger 5",
+    "description": "Win a run using the previous difficulty",
+    "description_key": "UNLOCK_DIFFICULTY_DESC",
+    "stat": "",
+    "value": 5,
+    "args": [
+
+    ],
+    "completed": false
+  },
+  {
+    "id": "unlock_difficulty_6",
+    "name": "Nightmare",
+    "description": "Win at least 10 runs in Danger 5 with various Characters or on various Zones",
+    "description_key": "UNLOCK_NIGHTMARE_DESC",
+    "stat": "",
+    "value": 6,
+    "args": [
+
+    ],
+    "completed": false
+  },
+  {
+    "id": "chal_difficulty_0",
+    "name": "Danger 0",
+    "description": "Win a run in Danger 0",
+    "description_key": "CHAL_DIFFICULTY_DESC",
+    "stat": "",
+    "value": 0,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_difficulty_1",
+    "name": "Danger 1",
+    "description": "Win a run in Danger 1",
+    "description_key": "CHAL_DIFFICULTY_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_difficulty_2",
+    "name": "Danger 2",
+    "description": "Win a run in Danger 2",
+    "description_key": "CHAL_DIFFICULTY_DESC",
+    "stat": "",
+    "value": 2,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_difficulty_3",
+    "name": "Danger 3",
+    "description": "Win a run in Danger 3",
+    "description_key": "CHAL_DIFFICULTY_DESC",
+    "stat": "",
+    "value": 3,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_difficulty_4",
+    "name": "Danger 4",
+    "description": "Win a run in Danger 4",
+    "description_key": "CHAL_DIFFICULTY_DESC",
+    "stat": "",
+    "value": 4,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_difficulty_5",
+    "name": "Danger 5",
+    "description": "Win a run in Danger 5",
+    "description_key": "CHAL_DIFFICULTY_DESC",
+    "stat": "",
+    "value": 5,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_difficulty_6",
+    "name": "Nightmare",
+    "description": "Win a run in difficulty Nightmare",
+    "description_key": "CHAL_DIFFICULTY_NIGHTMARE_1_DESC",
+    "stat": "",
+    "value": 6,
+    "args": [
+
+    ],
+    "completed": false
+  },
+  {
+    "id": "chal_survivor_1",
+    "name": "Survivor 1",
+    "description": "Kill 300 enemies",
+    "description_key": "CHAL_SURVIVOR_DESC",
+    "stat": "",
+    "value": 300,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_survivor_2",
+    "name": "Survivor 2",
+    "description": "Kill 2000 enemies",
+    "description_key": "CHAL_SURVIVOR_DESC",
+    "stat": "",
+    "value": 2000,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_survivor_3",
+    "name": "Survivor 3",
+    "description": "Kill 5000 enemies",
+    "description_key": "CHAL_SURVIVOR_DESC",
+    "stat": "",
+    "value": 5000,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_survivor_4",
+    "name": "Survivor 4",
+    "description": "Kill 10000 enemies",
+    "description_key": "CHAL_SURVIVOR_DESC",
+    "stat": "",
+    "value": 10000,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_survivor_5",
+    "name": "Survivor 5",
+    "description": "Kill 20000 enemies",
+    "description_key": "CHAL_SURVIVOR_DESC",
+    "stat": "",
+    "value": 20000,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_gatherer_1",
+    "name": "Gatherer 1",
+    "description": "Collect 300 materials",
+    "description_key": "CHAL_GATHERER_DESC",
+    "stat": "",
+    "value": 300,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_gatherer_2",
+    "name": "Gatherer 2",
+    "description": "Collect 2000 materials",
+    "description_key": "CHAL_GATHERER_DESC",
+    "stat": "",
+    "value": 2000,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_gatherer_3",
+    "name": "Gatherer 3",
+    "description": "Collect 5000 materials",
+    "description_key": "CHAL_GATHERER_DESC",
+    "stat": "",
+    "value": 5000,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_gatherer_4",
+    "name": "Gatherer 4",
+    "description": "Collect 10000 materials",
+    "description_key": "CHAL_GATHERER_DESC",
+    "stat": "",
+    "value": 10000,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_gatherer_5",
+    "name": "Gatherer 5",
+    "description": "Collect 20000 materials",
+    "description_key": "CHAL_GATHERER_DESC",
+    "stat": "",
+    "value": 20000,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_rookie",
+    "name": "Rookie",
+    "description": "Die for the first time",
+    "description_key": "CHAL_ROOKIE_DESC",
+    "stat": "",
+    "value": 50,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_dying",
+    "name": "Dying",
+    "description": "Reach -5 HP Regeneration",
+    "description_key": "CHAL_STAT_DESC",
+    "stat": "stat_hp_regeneration",
+    "value": -5,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_agriculture",
+    "name": "Agriculture",
+    "description": "Reach +200 Harvesting",
+    "description_key": "CHAL_STAT_DESC",
+    "stat": "stat_harvesting",
+    "value": 200,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_hallucination",
+    "name": "Hallucination",
+    "description": "Reach +60 % Dodge",
+    "description_key": "CHAL_STAT_DESC",
+    "stat": "stat_dodge",
+    "value": 60,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_fast",
+    "name": "Fast",
+    "description": "Reach +50 % Speed",
+    "description_key": "CHAL_STAT_DESC",
+    "stat": "stat_speed",
+    "value": 50,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_hoarder",
+    "name": "Hoarder",
+    "description": "Hold 3000 materials",
+    "description_key": "CHAL_HOARDER_DESC",
+    "stat": "",
+    "value": 3000,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_turrets",
+    "name": "Industrialization",
+    "description": "Get 5 turrets on the map simultaneously",
+    "description_key": "CHAL_TURRETS_DESC",
+    "stat": "",
+    "value": 5,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_lumberjack",
+    "name": "Lumberjack",
+    "description": "Kill 50 trees",
+    "description_key": "CHAL_LUMBERJACK_DESC",
+    "stat": "",
+    "value": 50,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_medicine",
+    "name": "Medicine",
+    "description": "Heal 200 HP in one wave",
+    "description_key": "CHAL_MEDICINE_DESC",
+    "stat": "",
+    "value": 200,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_perfect_vision",
+    "name": "Perfect Vision",
+    "description": "Reach +300 Range",
+    "description_key": "CHAL_STAT_DESC",
+    "stat": "stat_range",
+    "value": 300,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_fireworks",
+    "name": "Fireworks",
+    "description": "Kill 15 enemies with a single explosion",
+    "description_key": "CHAL_FIREWORKS_DESC",
+    "stat": "",
+    "value": 15,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_recycling",
+    "name": "Recycling",
+    "description": "Recycle 12 weapons during a run",
+    "description_key": "CHAL_RECYCLING_DESC",
+    "stat": "",
+    "value": 12,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_slow",
+    "name": "Slow",
+    "description": "Reach -20 % Speed",
+    "description_key": "CHAL_STAT_DESC",
+    "stat": "stat_speed",
+    "value": -20,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_hungry",
+    "name": "Hungry",
+    "description": "Pick up 20 consumables during a run",
+    "description_key": "CHAL_HUNGRY_DESC",
+    "stat": "",
+    "value": 20,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_advanced_technology",
+    "name": "Advanced Technology",
+    "description": "Reach 10 Ranged Damage and get 3 structures at the same time",
+    "description_key": "CHAL_ADVANCED_TECHNOLOGY_DESC",
+    "stat": "stat_ranged_damage",
+    "value": 10,
+    "args": [
+      3
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_giant_slayer",
+    "name": "Giant Slayer",
+    "description": "Kill a boss or an elite in less than 15 seconds",
+    "description_key": "CHAL_GIANT_SLAYER_DESC",
+    "stat": "",
+    "value": 15,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_robust",
+    "name": "Robust",
+    "description": "Reach +100 Max HP",
+    "description_key": "CHAL_STAT_DESC",
+    "stat": "stat_max_hp",
+    "value": 100,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_baited",
+    "name": "Baited",
+    "description": "Get 2 Bait during a run",
+    "description_key": "CHAL_ITEM_DESC",
+    "stat": "",
+    "value": 2,
+    "args": [
+      "ITEM_BAIT"
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_forest",
+    "name": "Forest",
+    "description": "Finish a wave with 10 or more living trees",
+    "description_key": "CHAL_FOREST_DESC",
+    "stat": "",
+    "value": 10,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_bourgeoisie",
+    "name": "Bourgeoisie",
+    "description": "Get 3 tier IV weapons at once",
+    "description_key": "CHAL_BOURGEOISIE_DESC",
+    "stat": "",
+    "value": 3,
+    "args": [
+      "IV"
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_student",
+    "name": "Student",
+    "description": "Reach level 20",
+    "description_key": "CHAL_STUDENT_DESC",
+    "stat": "",
+    "value": 20,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_reckless",
+    "name": "Reckless",
+    "description": "Finish a wave with 1 HP",
+    "description_key": "CHAL_RECKLESS_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_scavenger",
+    "name": "Scavenger",
+    "description": "Get 10 different tier I items during a run",
+    "description_key": "CHAL_SCAVENGER_DESC",
+    "stat": "",
+    "value": 10,
+    "args": [
+      "I"
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_fast_learner",
+    "name": "Fast Learner",
+    "description": "Reach level 10 before wave 6",
+    "description_key": "CHAL_FAST_LEARNER_DESC",
+    "stat": "",
+    "value": 10,
+    "args": [
+      6
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_experimentation",
+    "name": "Experimentation",
+    "description": "Have 6 different weapons at once",
+    "description_key": "CHAL_EXPERIMENTATION_DESC",
+    "stat": "",
+    "value": 6,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_magic_and_machinery",
+    "name": "Magic and Machinery",
+    "description": "Reach 10 Elemental Damage and get 3 structures at the same time",
+    "description_key": "CHAL_ADVANCED_TECHNOLOGY_DESC",
+    "stat": "stat_elemental_damage",
+    "value": 10,
+    "args": [
+      3
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_blood_drinker",
+    "name": "Blood Drinker",
+    "description": "Reach +40 % Life Steal",
+    "description_key": "CHAL_STAT_DESC",
+    "stat": "stat_lifesteal",
+    "value": 40,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_well_rounded",
+    "name": "Well-Rounded",
+    "description": "Win a run with Well-Rounded",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_brawler",
+    "name": "Brawler",
+    "description": "Win a run with Brawler",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_crazy",
+    "name": "Crazy",
+    "description": "Win a run with Crazy",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_ranger",
+    "name": "Ranger",
+    "description": "Win a run with Ranger",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_mage",
+    "name": "Mage",
+    "description": "Win a run with Mage",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_chunky",
+    "name": "Chunky",
+    "description": "Win a run with Chunky",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_old",
+    "name": "Old",
+    "description": "Win a run with Old",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_lucky",
+    "name": "Lucky",
+    "description": "Win a run with Lucky",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_mutant",
+    "name": "Mutant",
+    "description": "Win a run with Mutant",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_generalist",
+    "name": "Generalist",
+    "description": "Win a run with Generalist",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_loud",
+    "name": "Loud",
+    "description": "Win a run with Loud",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_multitasker",
+    "name": "Multitasker",
+    "description": "Win a run with Multitasker",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_wildling",
+    "name": "Wildling",
+    "description": "Win a run with Wildling",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_pacifist",
+    "name": "Pacifist",
+    "description": "Win a run with Pacifist",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_gladiator",
+    "name": "Gladiator",
+    "description": "Win a run with Gladiator",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_saver",
+    "name": "Saver",
+    "description": "Win a run with Saver",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_sick",
+    "name": "Sick",
+    "description": "Win a run with Sick",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_farmer",
+    "name": "Farmer",
+    "description": "Win a run with Farmer",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_ghost",
+    "name": "Ghost",
+    "description": "Win a run with Ghost",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_speedy",
+    "name": "Speedy",
+    "description": "Win a run with Speedy",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_entrepreneur",
+    "name": "Entrepreneur",
+    "description": "Win a run with Entrepreneur",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": false
+  },
+  {
+    "id": "chal_engineer",
+    "name": "Engineer",
+    "description": "Win a run with Engineer",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_explorer",
+    "name": "Explorer",
+    "description": "Win a run with Explorer",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_doctor",
+    "name": "Doctor",
+    "description": "Win a run with Doctor",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_hunter",
+    "name": "Hunter",
+    "description": "Win a run with Hunter",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_artificer",
+    "name": "Artificer",
+    "description": "Win a run with Artificer",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_arms_dealer",
+    "name": "Arms Dealer",
+    "description": "Win a run with Arms Dealer",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_streamer",
+    "name": "Streamer",
+    "description": "Win a run with Streamer",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_cyborg",
+    "name": "Cyborg",
+    "description": "Win a run with Cyborg",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_glutton",
+    "name": "Glutton",
+    "description": "Win a run with Glutton",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_jack",
+    "name": "Jack",
+    "description": "Win a run with Jack",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_lich",
+    "name": "Lich",
+    "description": "Win a run with Lich",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_apprentice",
+    "name": "Apprentice",
+    "description": "Win a run with Apprentice",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_cryptid",
+    "name": "Cryptid",
+    "description": "Win a run with Cryptid",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": false
+  },
+  {
+    "id": "chal_fisherman",
+    "name": "Fisherman",
+    "description": "Win a run with Fisherman",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_golem",
+    "name": "Golem",
+    "description": "Win a run with Golem",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_king",
+    "name": "King",
+    "description": "Win a run with King",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_renegade",
+    "name": "Renegade",
+    "description": "Win a run with Renegade",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_one_arm",
+    "name": "One-Armed",
+    "description": "Win a run with One-Armed",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_bull",
+    "name": "Bull",
+    "description": "Win a run with Bull",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_soldier",
+    "name": "Soldier",
+    "description": "Win a run with Soldier",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_masochist",
+    "name": "Masochist",
+    "description": "Win a run with Masochist",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_knight",
+    "name": "Knight",
+    "description": "Win a run with Knight",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_demon",
+    "name": "Demon",
+    "description": "Win a run with Demon",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_baby",
+    "name": "Baby",
+    "description": "Win a run with Baby",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_vagabond",
+    "name": "Vagabond",
+    "description": "Win a run with Vagabond",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_technomage",
+    "name": "Technomage",
+    "description": "Win a run with Technomage",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_vampire",
+    "name": "Vampire",
+    "description": "Win a run with Vampire",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_evil_hat",
+    "name": "Give the money back!",
+    "description": "Kill the Gobbler 5 times",
+    "description_key": "CHAL_EVIL_HAT_DESC",
+    "stat": "",
+    "value": 5,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_banned_items",
+    "name": "Ew, what’s that smell?! ",
+    "description": "Win a run in Danger 3 or more",
+    "description_key": "CHAL_BANNED_ITEMS_DESC",
+    "stat": "",
+    "value": 3,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_hourglass",
+    "name": "Let’s try this wave again ",
+    "description": "During the last 5 seconds of a wave after wave 2, press ‘Return to Main Menu’. Then press ‘Resume’ to try the wave again.",
+    "description_key": "CHAL_HOURGLASS_DESC",
+    "stat": "",
+    "value": 5,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_candy_bag",
+    "name": "Trick or Treat ?",
+    "description": "Win a run without locking any items in the shop.",
+    "description_key": "CHAL_CANDY_BAG_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": false
+  },
+  {
+    "id": "chal_fruit_basket",
+    "name": "Mmm, so juicy! ",
+    "description": "Collect 100 fruits while at maximum health",
+    "description_key": "CHAL_FRUIT_BASKET_DESC",
+    "stat": "",
+    "value": 100,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_will_o_the_wisp",
+    "name": "Smells like something’s burning? ",
+    "description": "Kill 30 enemies by burning them in a single wave",
+    "description_key": "CHAL_WILL_O_THE_WISP_DESC",
+    "stat": "",
+    "value": 30,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_ghost_outfit",
+    "name": "BooOOooOoo~",
+    "description": "Reach +70 % Dodge",
+    "description_key": "CHAL_STAT_DESC",
+    "stat": "stat_dodge",
+    "value": 70,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_vorpal_sword",
+    "name": "Crit Happens",
+    "description": "Reach +100 % Crit Chance",
+    "description_key": "CHAL_STAT_DESC",
+    "stat": "stat_crit_chance",
+    "value": 100,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_bonk_dog",
+    "name": "Woof!",
+    "description": "Equip at least 6 weapons that scale with Melee Damage",
+    "description_key": "CHAL_BONK_DOG_DESC",
+    "stat": "",
+    "value": 6,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_catling_gun",
+    "name": "Meow!",
+    "description": "Equip at least 6 weapons that scale with Ranged Damage",
+    "description_key": "CHAL_CATLING_GUN_DESC",
+    "stat": "",
+    "value": 6,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_bot_o_mine",
+    "name": "Bip Bop!",
+    "description": "Equip at least 6 weapons that scale with Engineering",
+    "description_key": "CHAL_BOT_O_MINE_DESC",
+    "stat": "",
+    "value": 6,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_blazemander",
+    "name": "Fsssh!",
+    "description": "Equip at least 6 weapons that scale with Elemental Damage",
+    "description_key": "CHAL_BLAZEMANDER_DESC",
+    "stat": "",
+    "value": 6,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_doc_moth",
+    "name": "Flutter flutter",
+    "description": "Reach at least 10 HP Regeneration and + 10% Life Steal in the same run",
+    "description_key": "CHAL_DOC_MOTH_DESC",
+    "stat": "",
+    "value": 10,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_lootworm",
+    "name": "All I want is loot",
+    "description": "Leave at least 20 materials on the ground at the end of the wave",
+    "description_key": "CHAL_LOOTWORM_DESC",
+    "stat": "",
+    "value": 20,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_jellyshield",
+    "name": "I’m covering you",
+    "description": "Get hit by 3 enemy projectiles in one wave",
+    "description_key": "CHAL_JELLYSHIELD_DESC",
+    "stat": "",
+    "value": 3,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_beast_master",
+    "name": "Beast Master",
+    "description": "Win a run with Beast Master",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_paws_n_claws",
+    "name": "Paws ’n’ Claws Crew",
+    "description": "Unlock the Catling Gun, Bonk Dog, Bot-O-Mine, Blazemander and Lootworm items",
+    "description_key": "CHAL_PAWS_N_CLAWS_DESC",
+    "stat": "",
+    "value": 3,
+    "args": [
+
+    ],
+    "completed": true
+  },
+  {
+    "id": "chal_wounded",
+    "name": "Wounded",
+    "description": "Win a run with Wounded",
+    "description_key": "CHAL_CHARACTER_DESC",
+    "stat": "",
+    "value": 1,
+    "args": [
+
+    ],
+    "completed": false
+  }
+]

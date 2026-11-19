@@ -1,0 +1,26 @@
+# Byte-compiled / optimized files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Temporary locks, runs & coordination
+*.lock
+.launch.lock
+.telemetry.lock
+goal-claims/
+runs/
+telemetry.json
+check.log
+
+# Build artifacts
+dist/
+build/
+*.zip
+
+# OS & Editor files
+.DS_Store
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
