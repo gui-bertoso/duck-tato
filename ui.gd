@@ -1,18 +1,35 @@
 extends Reference
 
 # ==============================================================================
-# BrotatoBot - In-Game Control Menu & UI Framework
+# duck-tato - In-Game Control Menu & UI Framework
 # ==============================================================================
-# Constructs the F6 graphical control menu using the installed game's native
-# theme, fonts, and styling elements. Provides controls for character picking,
-# objective pursuit, simulation speed, and multi-instance spawning.
+# Builds a clean, compact, localized F6 control menu matching the game's language.
 
 const COLOR_TEXT: Color = Color.white
 const COLOR_DIM: Color = Color("cccccc")
 const COLOR_ACCENT: Color = Color("ffff00")
+const COLOR_MUTED: Color = Color("888888")
 
 var native_theme: Theme = load("res://resources/themes/base_theme.tres")
 var body_font: Font = load("res://resources/fonts/actual/base/font_menus.tres")
+var title_font: Font = load("res://resources/fonts/actual/base/font_40_outline.tres")
+var small_font: Font = load("res://resources/fonts/actual/base/font_22.tres")
+
+# UI node references for dynamic retranslation
+var title_label: Label = null
+var subtitle_label: Label = null
+var close_btn: Button = null
+var campaign_box_ref: CheckBox = null
+var run_settings_header: Label = null
+var character_label: Label = null
+var auto_character_ref: CheckBox = null
+var difficulty_label: Label = null
+var objective_title_label: Label = null
+var speed_header: Label = null
+var start_btn: Button = null
+var pause_btn: Button = null
+var stop_btn: Button = null
+var dev_btn: Button = null
 
 
 # ------------------------------------------------------------------------------
@@ -20,58 +37,64 @@ var body_font: Font = load("res://resources/fonts/actual/base/font_menus.tres")
 # ------------------------------------------------------------------------------
 
 func apply_theme(node: Control) -> Control:
-    node.theme = native_theme
-    node.add_font_override("font", body_font)
-    return node
+	node.theme = native_theme
+	node.add_font_override("font", body_font)
+	return node
 
 
 func style(_color: Color = Color.black, _border: Color = Color.white, _radius: int = 0) -> StyleBox:
-    return native_theme.get_stylebox("panel", "PanelContainer")
+	return native_theme.get_stylebox("panel", "PanelContainer")
 
 
-func text(parent: Control, value: String, color: Color = COLOR_TEXT) -> Label:
-    var label: Label = Label.new()
-    apply_theme(label)
-    label.text = value
-    label.add_color_override("font_color", color)
-    parent.add_child(label)
-    return label
+func text(parent: Control, value: String, color: Color = COLOR_TEXT, font: Font = null) -> Label:
+	var label: Label = Label.new()
+	apply_theme(label)
+	label.text = value
+	label.add_color_override("font_color", color)
+	if font != null:
+		label.add_font_override("font", font)
+	parent.add_child(label)
+	return label
 
 
 func button(
-    parent: Control,
-    title: String,
-    owner: Object,
-    callback: String,
-    binds: Array = [],
-    _primary: bool = false
+	parent: Control,
+	title: String,
+	owner: Object,
+	callback: String,
+	binds: Array = [],
+	is_primary: bool = false
 ) -> Button:
-    var node: Button = Button.new()
-    apply_theme(node)
-    node.text = title
-    node.rect_min_size.y = 42.0
-    node.connect("pressed", owner, callback, binds)
-    parent.add_child(node)
-    return node
+	var node: Button = Button.new()
+	apply_theme(node)
+	node.text = title
+	node.rect_min_size.y = 44.0
+	if is_primary:
+		node.add_color_override("font_color", COLOR_ACCENT)
+		node.add_color_override("font_color_hover", Color.white)
+		node.rect_min_size.y = 52.0
+	node.connect("pressed", owner, callback, binds)
+	parent.add_child(node)
+	return node
 
 
 func card(parent: Control) -> VBoxContainer:
-    var box: VBoxContainer = VBoxContainer.new()
-    box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    box.add_constant_override("separation", 8)
-    parent.add_child(box)
-    return box
+	var box: VBoxContainer = VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.add_constant_override("separation", 6)
+	parent.add_child(box)
+	return box
 
 
 func picker(parent: Control) -> OptionButton:
-    var node: OptionButton = OptionButton.new()
-    apply_theme(node)
-    node.get_popup().theme = native_theme
-    node.get_popup().add_font_override("font", body_font)
-    node.clip_text = true
-    node.rect_min_size.y = 42.0
-    parent.add_child(node)
-    return node
+	var node: OptionButton = OptionButton.new()
+	apply_theme(node)
+	node.get_popup().theme = native_theme
+	node.get_popup().add_font_override("font", body_font)
+	node.clip_text = true
+	node.rect_min_size.y = 42.0
+	parent.add_child(node)
+	return node
 
 
 # ------------------------------------------------------------------------------
@@ -79,189 +102,251 @@ func picker(parent: Control) -> OptionButton:
 # ------------------------------------------------------------------------------
 
 func build(bot: Node, canvas: CanvasLayer) -> void:
-    # Modal backdrop
-    bot.backdrop = ColorRect.new()
-    bot.backdrop.color = Color(0.0, 0.0, 0.0, 0.7)
-    bot.backdrop.mouse_filter = Control.MOUSE_FILTER_STOP
-    canvas.add_child(bot.backdrop)
+	# Modal backdrop
+	bot.backdrop = ColorRect.new()
+	bot.backdrop.color = Color(0.0, 0.0, 0.0, 0.72)
+	bot.backdrop.mouse_filter = Control.MOUSE_FILTER_STOP
+	canvas.add_child(bot.backdrop)
 
-    # Main menu panel
-    bot.menu = PanelContainer.new()
-    bot.menu.rect_min_size = Vector2(1700.0, 0.0)
-    bot.menu.add_stylebox_override("panel", style())
-    apply_theme(bot.menu)
-    canvas.add_child(bot.menu)
+	# Main menu panel (compact 740px modal dialog)
+	bot.menu = PanelContainer.new()
+	bot.menu.rect_min_size = Vector2(740.0, 0.0)
+	bot.menu.add_stylebox_override("panel", style())
+	apply_theme(bot.menu)
+	canvas.add_child(bot.menu)
 
-    var root: VBoxContainer = VBoxContainer.new()
-    root.add_constant_override("separation", 10)
-    bot.menu.add_child(root)
+	var root: VBoxContainer = VBoxContainer.new()
+	root.add_constant_override("separation", 10)
+	bot.menu.add_child(root)
 
-    # Header bar
-    var header: HBoxContainer = HBoxContainer.new()
-    root.add_child(header)
+	# --------------------------------------------------------------------------
+	# Header bar
+	# --------------------------------------------------------------------------
+	var header: HBoxContainer = HBoxContainer.new()
+	header.alignment = BoxContainer.ALIGN_CENTER
+	root.add_child(header)
 
-    var title: Label = text(header, "Brotato Bot")
-    title.add_font_override("font", load("res://resources/fonts/actual/base/font_60_outline.tres"))
-    title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var title_box: VBoxContainer = VBoxContainer.new()
+	title_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title_box.add_constant_override("separation", 2)
+	header.add_child(title_box)
 
-    button(header, "Close (F6)", bot, "hide_menu")
+	title_label = text(title_box, tr("BOT_MENU_TITLE"), COLOR_ACCENT, title_font)
+	subtitle_label = text(title_box, tr("BOT_SUBTITLE"), COLOR_DIM, small_font)
 
-    var subtitle: Label = text(root, "Choose a run or pursue pending achievements.", COLOR_DIM)
-    subtitle.autowrap = true
+	close_btn = button(header, tr("BOT_CLOSE"), bot, "hide_menu")
 
-    # Scrollable columns
-    var scroll: ScrollContainer = ScrollContainer.new()
-    scroll.rect_min_size.y = 700.0
-    bot.menu_scroll = scroll
-    scroll.scroll_horizontal_enabled = false
-    root.add_child(scroll)
+	# Scrollable content area
+	var scroll: ScrollContainer = ScrollContainer.new()
+	scroll.rect_min_size.y = 440.0
+	scroll.scroll_horizontal_enabled = false
+	bot.menu_scroll = scroll
+	root.add_child(scroll)
 
-    var columns: HBoxContainer = HBoxContainer.new()
-    columns.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-    columns.add_constant_override("separation", 24)
-    scroll.add_child(columns)
+	var content: VBoxContainer = VBoxContainer.new()
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content.add_constant_override("separation", 12)
+	scroll.add_child(content)
 
-    # --------------------------------------------------------------------------
-    # Left Column: Run Configuration & Objectives
-    # --------------------------------------------------------------------------
-    var left: VBoxContainer = card(columns)
-    left.rect_min_size.x = 800.0
+	# --------------------------------------------------------------------------
+	# 1. Campaign Mode (Auto-Pursue Achievements)
+	# --------------------------------------------------------------------------
+	var campaign_card: VBoxContainer = card(content)
 
-    text(left, "Run Configuration", COLOR_ACCENT)
-    text(left, "Character", COLOR_DIM)
+	bot.campaign_box = CheckBox.new()
+	apply_theme(bot.campaign_box)
+	bot.campaign_box.text = tr("BOT_CAMPAIGN")
+	bot.campaign_box.pressed = (OS.get_environment("BROTATO_CAMPAIGN") == "1")
+	campaign_card.add_child(bot.campaign_box)
+	campaign_box_ref = bot.campaign_box
 
-    bot.character_picker = picker(left)
-    for character in ItemService.characters:
-        if character.unlocked_by_default or ProgressData.characters_unlocked.has(character.my_id_hash):
-            bot.available_characters.append(character)
-            bot.character_picker.add_item(tr(character.name))
-            if character.my_id == bot.character_id:
-                bot.character_picker.selected = bot.available_characters.size() - 1
+	# --------------------------------------------------------------------------
+	# 2. Run Settings (Character, Difficulty, Objective)
+	# --------------------------------------------------------------------------
+	var settings_card: VBoxContainer = card(content)
+	run_settings_header = text(settings_card, tr("BOT_RUN_SETTINGS"), COLOR_ACCENT)
 
-    bot.character_picker.connect("item_selected", bot, "show_character_profile")
+	# Character selection row
+	var char_header_row: HBoxContainer = HBoxContainer.new()
+	settings_card.add_child(char_header_row)
 
-    bot.profile_label = text(left, "", COLOR_DIM)
-    bot.profile_label.autowrap = true
-    bot.profile_label.rect_min_size = Vector2(780.0, 30.0)
-    bot.show_character_profile(bot.character_picker.selected)
+	character_label = text(char_header_row, tr("BOT_CHARACTER"), COLOR_DIM)
+	character_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
-    text(left, "Objective", COLOR_DIM)
+	bot.auto_character = CheckBox.new()
+	apply_theme(bot.auto_character)
+	bot.auto_character.text = tr("BOT_AUTO_CHARACTER")
+	bot.auto_character.pressed = true
+	char_header_row.add_child(bot.auto_character)
+	auto_character_ref = bot.auto_character
 
-    bot.objective_picker = picker(left)
-    bot.objective_picker.add_item("Win with this character")
-    bot.objective_picker.set_item_metadata(0, null)
+	bot.character_picker = picker(settings_card)
+	for character in ItemService.characters:
+		if character.unlocked_by_default or ProgressData.characters_unlocked.has(character.my_id_hash):
+			bot.available_characters.append(character)
+			bot.character_picker.add_item(tr(character.name))
+			if character.my_id == bot.character_id:
+				bot.character_picker.selected = bot.available_characters.size() - 1
 
-    for challenge in ChallengeService.challenges:
-        if challenge.my_id.begins_with("chal_") and (not bot.goals.completed(challenge) or challenge.my_id == OS.get_environment("BROTATO_OBJECTIVE_ID")):
-            bot.objective_picker.add_item(challenge.get_name_text() + " · " + bot.goals.kind(challenge))
-            bot.objective_picker.set_item_metadata(bot.objective_picker.get_item_count() - 1, challenge)
-            if challenge.my_id == OS.get_environment("BROTATO_OBJECTIVE_ID"):
-                bot.objective_picker.selected = bot.objective_picker.get_item_count() - 1
+	bot.character_picker.connect("item_selected", bot, "show_character_profile")
 
-    bot.objective_label = text(left, "", COLOR_DIM)
-    bot.objective_label.autowrap = true
-    bot.objective_label.rect_min_size = Vector2(780.0, 38.0)
+	bot.profile_label = text(settings_card, "", COLOR_MUTED, small_font)
+	bot.profile_label.autowrap = true
+	bot.show_character_profile(bot.character_picker.selected)
 
-    bot.auto_character = CheckBox.new()
-    apply_theme(bot.auto_character)
-    bot.auto_character.text = "Choose character automatically"
-    bot.auto_character.pressed = true
-    left.add_child(bot.auto_character)
+	# Difficulty & Objective 2-column grid
+	var grid_row: HBoxContainer = HBoxContainer.new()
+	grid_row.add_constant_override("separation", 14)
+	settings_card.add_child(grid_row)
 
-    bot.campaign_box = CheckBox.new()
-    apply_theme(bot.campaign_box)
-    bot.campaign_box.text = "Pursue pending achievements"
-    bot.campaign_box.pressed = (OS.get_environment("BROTATO_CAMPAIGN") == "1")
-    left.add_child(bot.campaign_box)
+	# Difficulty (Left)
+	var diff_col: VBoxContainer = VBoxContainer.new()
+	diff_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid_row.add_child(diff_col)
 
-    bot.objective_picker.connect("item_selected", bot, "objective_selected")
-    bot.objective_selected(bot.objective_picker.selected)
+	difficulty_label = text(diff_col, tr("BOT_DIFFICULTY"), COLOR_DIM)
+	bot.danger_picker = picker(diff_col)
+	for d in range(7):
+		var d_name: String = tr("BOT_NIGHTMARE") if d == 6 else tr("BOT_DANGER") % d
+		bot.danger_picker.add_item(d_name, d)
+	bot.danger_picker.selected = clamp(bot.difficulty, 0, 6)
 
-    text(left, "Difficulty", COLOR_DIM)
+	# Objective (Right)
+	var obj_col: VBoxContainer = VBoxContainer.new()
+	obj_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid_row.add_child(obj_col)
 
-    bot.danger_picker = picker(left)
-    for d in range(7):
-        bot.danger_picker.add_item("Nightmare" if d == 6 else "Danger %d" % d, d)
-    bot.danger_picker.selected = clamp(bot.difficulty, 0, 6)
+	objective_title_label = text(obj_col, tr("BOT_OBJECTIVE"), COLOR_DIM)
+	bot.objective_picker = picker(obj_col)
+	bot.objective_picker.add_item(tr("BOT_WIN_RUN"))
+	bot.objective_picker.set_item_metadata(0, null)
 
-    bot.live_stats = text(left, "Waiting for a run", COLOR_DIM)
-    bot.live_stats.autowrap = true
-    bot.live_stats.rect_min_size = Vector2(780.0, 26.0)
+	for challenge in ChallengeService.challenges:
+		if challenge.my_id.begins_with("chal_") and (not bot.goals.completed(challenge) or challenge.my_id == OS.get_environment("BROTATO_OBJECTIVE_ID")):
+			bot.objective_picker.add_item(challenge.get_name_text())
+			bot.objective_picker.set_item_metadata(bot.objective_picker.get_item_count() - 1, challenge)
+			if challenge.my_id == OS.get_environment("BROTATO_OBJECTIVE_ID"):
+				bot.objective_picker.selected = bot.objective_picker.get_item_count() - 1
 
-    # --------------------------------------------------------------------------
-    # Right Column: Simulation Speed & Multi-Window Controls
-    # --------------------------------------------------------------------------
-    var right: VBoxContainer = card(columns)
-    right.rect_min_size.x = 740.0
+	bot.objective_picker.connect("item_selected", bot, "objective_selected")
 
-    text(right, "Simulation Speed", COLOR_ACCENT)
+	bot.objective_label = text(settings_card, "", COLOR_MUTED, small_font)
+	bot.objective_label.autowrap = true
+	bot.objective_selected(bot.objective_picker.selected)
 
-    bot.speed_readout = text(right, "Requested speed: 1.0×", COLOR_TEXT)
+	# --------------------------------------------------------------------------
+	# 3. Simulation Speed Card
+	# --------------------------------------------------------------------------
+	var speed_card: VBoxContainer = card(content)
 
-    bot.speed_slider = HSlider.new()
-    apply_theme(bot.speed_slider)
-    bot.speed_slider.min_value = 0.5
-    bot.speed_slider.max_value = 30.0
-    bot.speed_slider.step = 0.5
-    bot.speed_slider.rect_min_size.y = 24.0
+	var speed_header_row: HBoxContainer = HBoxContainer.new()
+	speed_card.add_child(speed_header_row)
 
-    var env_speed: String = OS.get_environment("BROTATO_SPEED")
-    bot.speed_slider.value = float(env_speed) if env_speed != "" else 1.0
-    bot.speed_slider.connect("value_changed", bot, "set_speed")
-    right.add_child(bot.speed_slider)
+	speed_header = text(speed_header_row, tr("BOT_SPEED"), COLOR_ACCENT)
+	speed_header.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
-    var presets: HBoxContainer = HBoxContainer.new()
-    right.add_child(presets)
-    for spd in [1, 5, 10, 20, 30]:
-        var preset: Button = button(presets, "%d×" % spd, bot, "speed_preset", [spd])
-        preset.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var initial_speed: float = 1.0
+	var env_speed: String = OS.get_environment("BROTATO_SPEED")
+	if env_speed != "":
+		initial_speed = float(env_speed)
 
-    bot.performance_label = text(right, "Measured speed: waiting for a run", COLOR_DIM)
-    bot.performance_label.autowrap = true
-    bot.performance_label.rect_min_size = Vector2(720.0, 36.0)
+	bot.speed_readout = text(speed_header_row, tr("BOT_SPEED_REQ") % initial_speed, COLOR_TEXT)
 
-    text(right, "Parallel Workers", COLOR_ACCENT)
+	bot.speed_slider = HSlider.new()
+	apply_theme(bot.speed_slider)
+	bot.speed_slider.min_value = 0.5
+	bot.speed_slider.max_value = 30.0
+	bot.speed_slider.step = 0.5
+	bot.speed_slider.rect_min_size.y = 26.0
+	bot.speed_slider.value = initial_speed
+	bot.speed_slider.connect("value_changed", bot, "set_speed")
+	speed_card.add_child(bot.speed_slider)
 
-    var worker_row: HBoxContainer = HBoxContainer.new()
-    right.add_child(worker_row)
+	var presets: HBoxContainer = HBoxContainer.new()
+	presets.add_constant_override("separation", 8)
+	speed_card.add_child(presets)
+	for spd in [1, 2, 5, 10, 20]:
+		var preset: Button = button(presets, "%d×" % spd, bot, "speed_preset", [spd])
+		preset.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
-    bot.instances_box = SpinBox.new()
-    apply_theme(bot.instances_box)
-    bot.instances_box.min_value = 1
-    bot.instances_box.max_value = 3
-    bot.instances_box.value = 1
-    bot.instances_box.rect_min_size = Vector2(120.0, 60.0)
-    worker_row.add_child(bot.instances_box)
+	bot.performance_label = text(speed_card, "", COLOR_MUTED, small_font)
+	bot.performance_label.autowrap = true
 
-    var spawn_btn: Button = button(worker_row, "Open windows", bot, "spawn_windows")
-    spawn_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# --------------------------------------------------------------------------
+	# 4. Live Telemetry
+	# --------------------------------------------------------------------------
+	bot.live_stats = text(content, tr("BOT_WAITING_RUN"), COLOR_DIM)
+	bot.live_stats.autowrap = true
 
-    button(right, "Developer view (F7)", bot, "toggle_developer")
+	# Hidden compatibility worker spinbox
+	bot.instances_box = SpinBox.new()
+	bot.instances_box.min_value = 1
+	bot.instances_box.max_value = 4
+	bot.instances_box.value = 1
 
-    text(right, "Audio status: Muted", COLOR_ACCENT)
+	# --------------------------------------------------------------------------
+	# Footer Action Buttons
+	# --------------------------------------------------------------------------
+	start_btn = button(root, tr("BOT_START_RUN"), bot, "start_run", [], true)
 
-    var windows_note: Label = text(right, "Separate saves; up to 4 windows", COLOR_DIM)
-    windows_note.autowrap = true
+	var actions: HBoxContainer = HBoxContainer.new()
+	actions.add_constant_override("separation", 8)
+	root.add_child(actions)
 
-    if bot.workshop:
-        worker_row.hide()
-        windows_note.text = "Extra windows require the Linux launcher."
+	pause_btn = button(actions, tr("BOT_PAUSE_RESUME"), bot, "toggle_pause")
+	pause_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
-    # --------------------------------------------------------------------------
-    # Footer Action Buttons
-    # --------------------------------------------------------------------------
-    var actions: HBoxContainer = HBoxContainer.new()
-    actions.add_constant_override("separation", 10)
-    root.add_child(actions)
+	stop_btn = button(actions, tr("BOT_STOP"), bot, "stop_bot")
+	stop_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
-    var start_btn: Button = button(actions, "Start run", bot, "start_run", [], true)
-    start_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dev_btn = button(actions, tr("BOT_DEV_VIEW"), bot, "toggle_developer")
+	dev_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
-    button(actions, "Pause / Resume (F8)", bot, "toggle_pause")
-    button(actions, "Stop bot", bot, "stop_bot")
+	bot.status = text(root, tr("BOT_SHORTCUT_HINT"), COLOR_MUTED, small_font)
+	bot.status.align = Label.ALIGN_CENTER
 
-    bot.status = text(root, "Start run replaces the current run in this window.", COLOR_DIM)
-    bot.status.autowrap = true
-    bot.status.rect_min_size.x = 1600.0
+	bot.set_speed(bot.speed_slider.value)
 
-    bot.set_speed(bot.speed_slider.value)
+
+# ------------------------------------------------------------------------------
+# Dynamic Retranslation on Language Change
+# ------------------------------------------------------------------------------
+
+func retranslate(bot: Node) -> void:
+	if title_label: title_label.text = tr("BOT_MENU_TITLE")
+	if subtitle_label: subtitle_label.text = tr("BOT_SUBTITLE")
+	if close_btn: close_btn.text = tr("BOT_CLOSE")
+	if campaign_box_ref: campaign_box_ref.text = tr("BOT_CAMPAIGN")
+	if run_settings_header: run_settings_header.text = tr("BOT_RUN_SETTINGS")
+	if character_label: character_label.text = tr("BOT_CHARACTER")
+	if auto_character_ref: auto_character_ref.text = tr("BOT_AUTO_CHARACTER")
+	if difficulty_label: difficulty_label.text = tr("BOT_DIFFICULTY")
+	if objective_title_label: objective_title_label.text = tr("BOT_OBJECTIVE")
+	if speed_header: speed_header.text = tr("BOT_SPEED")
+	if start_btn: start_btn.text = tr("BOT_START_RUN")
+	if pause_btn: pause_btn.text = tr("BOT_PAUSE_RESUME")
+	if stop_btn: stop_btn.text = tr("BOT_STOP")
+	if dev_btn: dev_btn.text = tr("BOT_DEV_VIEW")
+	if bot.status: bot.status.text = tr("BOT_SHORTCUT_HINT")
+
+	if bot.danger_picker:
+		var cur_danger: int = bot.danger_picker.selected
+		bot.danger_picker.clear()
+		for d in range(7):
+			var d_name: String = tr("BOT_NIGHTMARE") if d == 6 else tr("BOT_DANGER") % d
+			bot.danger_picker.add_item(d_name, d)
+		bot.danger_picker.selected = clamp(cur_danger, 0, 6)
+
+	if bot.objective_picker and bot.objective_picker.get_item_count() > 0:
+		bot.objective_picker.set_item_text(0, tr("BOT_WIN_RUN"))
+
+	if bot.character_picker and bot.available_characters.size() > 0:
+		var cur_char: int = bot.character_picker.selected
+		bot.character_picker.clear()
+		for ch in bot.available_characters:
+			bot.character_picker.add_item(tr(ch.name))
+		if cur_char >= 0 and cur_char < bot.available_characters.size():
+			bot.character_picker.selected = cur_char
+
+	if bot.speed_readout and bot.speed_slider:
+		bot.speed_readout.text = tr("BOT_SPEED_REQ") % bot.speed_slider.value

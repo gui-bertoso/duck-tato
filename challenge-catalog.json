@@ -849,7 +849,7 @@
     "args": [
 
     ],
-    "completed": false
+    "completed": true
   },
   {
     "id": "chal_engineer",
@@ -1005,7 +1005,7 @@
     "args": [
 
     ],
-    "completed": false
+    "completed": true
   },
   {
     "id": "chal_fisherman",

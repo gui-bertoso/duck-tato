@@ -14,6 +14,7 @@ FILES = (
     "mod_main.gd",
     "bot.gd",
     "ui.gd",
+    "i18n.gd",
     "movement.gd",
     "objectives.gd",
     "developer.gd",

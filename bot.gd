@@ -40,6 +40,7 @@ var attempts: int = 0
 # UI & HUD References
 # ------------------------------------------------------------------------------
 
+var ui: Reference = null
 var menu: PanelContainer = null
 var menu_scroll: ScrollContainer = null
 var backdrop: ColorRect = null
@@ -127,8 +128,12 @@ func _ready() -> void:
         "limit": ProgressData.settings.limit_fps
     }
 
-    # Standardize in-game bot language to English
-    TranslationServer.set_locale("en")
+    # Initialize internationalization matching game language
+    var i18n_path: String = bot_root().plus_file("i18n.gd")
+    var i18n_script = load(i18n_path)
+    if i18n_script:
+        i18n_script.register()
+
     pause_mode = Node.PAUSE_MODE_PROCESS
 
     if not workshop:
@@ -141,7 +146,8 @@ func _ready() -> void:
     goals = load(bot_root().plus_file("objectives.gd")).new()
     planner = load(bot_root().plus_file("movement.gd")).new()
 
-    AudioServer.set_bus_mute(0, true)
+    if not workshop and (OS.get_environment("BROTATO_WORKER") != "" or OS.get_environment("BROTATO_VALIDATE") == "1"):
+        AudioServer.set_bus_mute(0, true)
     print("BOT_AUDIO_MUTED master=", AudioServer.is_bus_mute(0))
 
     var canvas: CanvasLayer = CanvasLayer.new()
@@ -200,6 +206,12 @@ func _exit_tree() -> void:
         OS.vsync_enabled = saved_runtime.vsync
         ProgressData.settings.pause_on_focus_lost = saved_runtime.focus
         ProgressData.settings.limit_fps = saved_runtime.limit
+
+
+func _notification(what: int) -> void:
+    if what == MainLoop.NOTIFICATION_TRANSLATION_CHANGED:
+        if ui != null and ui.has_method("retranslate"):
+            ui.retranslate(self)
 
 
 # ==============================================================================
@@ -262,7 +274,7 @@ func set_speed(value: float) -> void:
     OS.vsync_enabled = (value <= 1.0)
     Engine.target_fps = int(max(60.0, ceil(value * 10.0))) if enabled and not paused_by_bot else 60
 
-    speed_readout.text = "Requested speed: %.1f×" % value
+    speed_readout.text = tr("BOT_SPEED_REQ") % value
     print("BOT_SPEED requested=", value, " physics_hz=", Engine.iterations_per_second)
 
 
@@ -529,11 +541,12 @@ func _process(delta: float) -> void:
     overlay.transform = Transform2D.IDENTITY
     age = float(OS.get_ticks_msec() - real_start_ms) / 1000.0
 
-    if not AudioServer.is_bus_mute(0):
-        AudioServer.set_bus_mute(0, true)
+    if not workshop and OS.get_environment("BROTATO_WORKER") != "":
+        if not AudioServer.is_bus_mute(0):
+            AudioServer.set_bus_mute(0, true)
 
     var visible_size: Vector2 = get_viewport().get_texture().get_size() / get_viewport().get_final_transform().get_scale()
-    menu_scroll.rect_min_size.y = max(200.0, visible_size.y - 380.0)
+    menu_scroll.rect_min_size.y = clamp(visible_size.y - 280.0, 200.0, 520.0)
     backdrop.rect_size = visible_size
     backdrop.visible = menu.visible
     menu.rect_size.y = 0.0
@@ -548,7 +561,7 @@ func _process(delta: float) -> void:
         realised_speed = simulation_elapsed / wall
         simulation_elapsed = 0.0
         sample_start_ms = OS.get_ticks_msec()
-        performance_label.text = "Measured speed: %.1f×" % realised_speed
+        performance_label.text = tr("BOT_SPEED_MEASURED") % realised_speed
 
         if enabled:
             print("BOT_PERF requested=", speed_slider.value, " actual=", realised_speed, " fps=", Engine.get_frames_per_second())
@@ -635,7 +648,7 @@ func _process(delta: float) -> void:
                 " position=", p.global_position,
                 " paused=", get_tree().paused
             )
-            live_stats.text = "Wave %d · HP %d/%d · Armor %.0f" % [
+            live_stats.text = tr("BOT_STATUS_RUNNING") % [
                 RunData.current_wave,
                 p.current_stats.health,
                 p.max_stats.health,
@@ -1070,7 +1083,8 @@ func select_menu(scene: Node) -> void:
 
 
 func create_menu(canvas: CanvasLayer) -> void:
-    load(bot_root().plus_file("ui.gd")).new().build(self, canvas)
+    ui = load(bot_root().plus_file("ui.gd")).new()
+    ui.build(self, canvas)
     if OS.get_environment("BROTATO_AUTOSTART") == "1":
         call_deferred("start_run")
 
@@ -1232,9 +1246,9 @@ func show_character_profile(index: int) -> void:
         if tag.begins_with("stat_"):
             priorities.append(tr(tag.to_upper()))
 
-    profile_label.text = "Build choices account for character bonuses and penalties."
+    profile_label.text = tr("BOT_PROFILE_DEFAULT")
     if not priorities.empty():
-        profile_label.text += " Priorities: " + PoolStringArray(priorities).join(", ")
+        profile_label.text += " " + (tr("BOT_PROFILE_BALANCED") % PoolStringArray(priorities).join(", "))
 
 
 func recommend_objective_character() -> void:
@@ -1249,7 +1263,7 @@ func recommend_objective_character() -> void:
 
 func objective_selected(index: int) -> void:
     var target = objective_picker.get_item_metadata(index)
-    objective_label.text = "Win with this character" if target == null else target.get_description_text()
+    objective_label.text = tr("BOT_WIN_RUN") if target == null else target.get_description_text()
     objective_label.hint_tooltip = objective_label.text
 
     # Temporary configuration preview without altering active run goals
@@ -1343,7 +1357,7 @@ func prepare_nightmare() -> void:
             character_id = available_characters[i].my_id
             difficulty = min(5, info.max_selectable_difficulty)
             prerequisite_run = true
-            objective_label.text = "Unlock Nightmare: %d/10 distinct Danger 5 wins" % count
+            objective_label.text = tr("BOT_NIGHTMARE_PROGRESS") % count
             print("BOT_OBJECTIVE_PREREQUISITE nightmare ", count, "/10 character=", character_id, " difficulty=", difficulty)
             return
 

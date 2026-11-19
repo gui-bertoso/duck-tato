@@ -20,6 +20,10 @@ func initialize_bot() -> void:
         return
 
     var script_dir: String = get_script().resource_path.get_base_dir()
+    var i18n_script = load(script_dir.plus_file("i18n.gd"))
+    if i18n_script:
+        i18n_script.register()
+
     var bot_script = load(script_dir.plus_file("bot.gd"))
     
     bot = bot_script.new()
@@ -31,7 +35,7 @@ func initialize_bot() -> void:
     bot.menu.hide()
 
     ModLoaderLog.info(
-        "BrotatoBot ready. Press F6 for Menu, F7 for Developer View, F8 to Pause/Resume.",
+        "duck-tato ready. Press F6 for Menu, F7 for Developer View, F8 to Pause/Resume.",
         MOD_NAME
     )
 
