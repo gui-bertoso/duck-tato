@@ -1,6 +1,6 @@
-# Brotato Bot — Autonomous Automation & Auto-Achievement
+# duck-tato — Autonomous Brotato Bot & Auto-Achievement
 
-A complete autonomous bot for **Brotato** (tested with version 1.1.15.4 / 1.2.0.3 and Godot 3.5). The bot automatically navigates runs, avoids enemy threats and projectiles, purchases optimized items and weapons from the shop, selects level-up upgrades, and unlocks Steam achievements autonomously.
+**duck-tato** is a complete autonomous bot for **Brotato** (tested with version 1.1.15.4 / 1.2.0.3 and Godot 3.5). The bot automatically navigates runs, avoids enemy threats and projectiles, purchases optimized items and weapons from the shop, selects level-up upgrades, and unlocks Steam achievements autonomously.
 
 Available both as a native **Steam Workshop Mod (ModLoader)** and as an **Isolated Multi-Instance Linux Launcher**.
 
@@ -70,21 +70,21 @@ The codebase is consolidated into modular, highly legible, well-documented scrip
 
 ### GDScript Core Modules
 
-- **[`bot.gd`](file:///home/patolizo/Documents/GitHub/brotato-bot/bot.gd):** Core orchestrator handling the game loop, state transitions, build prioritization, shop AI, and menu automation.
-- **[`movement.gd`](file:///home/patolizo/Documents/GitHub/brotato-bot/movement.gd):** Consolidated movement actuator and multi-threat vector trajectory planner. Evaluates 360-degree radial candidates with predictive collision margins.
-- **[`objectives.gd`](file:///home/patolizo/Documents/GitHub/brotato-bot/objectives.gd):** Achievement catalog criteria, progress monitors, and special game-action strategies (e.g. deliberate damage, tree avoidance, weapon recycling/combining).
-- **[`ui.gd`](file:///home/patolizo/Documents/GitHub/brotato-bot/ui.gd):** In-game control menu (F6) built with the game's native UI themes, fonts, and controls.
-- **[`developer.gd`](file:///home/patolizo/Documents/GitHub/brotato-bot/developer.gd):** Developer HUD panel (F7), collision/trajectory visualizer overlay (`DebugWorldOverlay`), and run history bar chart (`DebugChartControl`).
-- **[`history.gd`](file:///home/patolizo/Documents/GitHub/brotato-bot/history.gd):** Local metrics persistence tracking attempts, wins, and completions without external dependencies.
-- **[`mod_main.gd`](file:///home/patolizo/Documents/GitHub/brotato-bot/mod_main.gd):** Brotato ModLoader integration hook.
-- **[`bootstrap.gd`](file:///home/patolizo/Documents/GitHub/brotato-bot/bootstrap.gd):** Standalone SceneTree bootstrapper for CLI worker processes.
+- **[`bot.gd`](file:///home/patolizo/Documents/GitHub/duck-tato/bot.gd):** Core orchestrator handling the game loop, state transitions, build prioritization, shop AI, and menu automation.
+- **[`movement.gd`](file:///home/patolizo/Documents/GitHub/duck-tato/movement.gd):** Consolidated movement actuator and multi-threat vector trajectory planner. Evaluates 360-degree radial candidates with predictive collision margins.
+- **[`objectives.gd`](file:///home/patolizo/Documents/GitHub/duck-tato/objectives.gd):** Achievement catalog criteria, progress monitors, and special game-action strategies (e.g. deliberate damage, tree avoidance, weapon recycling/combining).
+- **[`ui.gd`](file:///home/patolizo/Documents/GitHub/duck-tato/ui.gd):** In-game control menu (F6) built with the game's native UI themes, fonts, and controls.
+- **[`developer.gd`](file:///home/patolizo/Documents/GitHub/duck-tato/developer.gd):** Developer HUD panel (F7), collision/trajectory visualizer overlay (`DebugWorldOverlay`), and run history bar chart (`DebugChartControl`).
+- **[`history.gd`](file:///home/patolizo/Documents/GitHub/duck-tato/history.gd):** Local metrics persistence tracking attempts, wins, and completions without external dependencies.
+- **[`mod_main.gd`](file:///home/patolizo/Documents/GitHub/duck-tato/mod_main.gd):** Brotato ModLoader integration hook.
+- **[`bootstrap.gd`](file:///home/patolizo/Documents/GitHub/duck-tato/bootstrap.gd):** Standalone SceneTree bootstrapper for CLI worker processes.
 
 ### Python Launcher & Coordination
 
-- **[`launch.py`](file:///home/patolizo/Documents/GitHub/brotato-bot/launch.py):** Linux multi-instance process launcher with isolated save sandboxing and audio stream muting.
-- **[`coordinate.py`](file:///home/patolizo/Documents/GitHub/brotato-bot/coordinate.py):** Inter-process lock manager assigning non-overlapping campaign goals across active workers.
-- **[`telemetry.py`](file:///home/patolizo/Documents/GitHub/brotato-bot/telemetry.py):** Incremental log parser aggregating statistics into `telemetry.json`.
-- **[`build_workshop.py`](file:///home/patolizo/Documents/GitHub/brotato-bot/build_workshop.py):** Packager creating the clean Workshop release ZIP.
+- **[`launch.py`](file:///home/patolizo/Documents/GitHub/duck-tato/launch.py):** Linux multi-instance process launcher with isolated save sandboxing and audio stream muting.
+- **[`coordinate.py`](file:///home/patolizo/Documents/GitHub/duck-tato/coordinate.py):** Inter-process lock manager assigning non-overlapping campaign goals across active workers.
+- **[`telemetry.py`](file:///home/patolizo/Documents/GitHub/duck-tato/telemetry.py):** Incremental log parser aggregating statistics into `telemetry.json`.
+- **[`build_workshop.py`](file:///home/patolizo/Documents/GitHub/duck-tato/build_workshop.py):** Packager creating the clean Workshop release ZIP.
 
 ---
 
